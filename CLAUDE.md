@@ -105,10 +105,10 @@ Update the checkboxes as work completes.
 - [x] Download Jigsaw to `data/raw/jigsaw_train.csv` and produce the real splits (159,571 rows → train 158,371 / dev 200 / test 1,000, ~10% toxic)
 - [x] API credentials working (`python src/check_api.py` → "API OK", key in `.env`)
 
-**Next up:** `policy.md`, then `src/llm_classifier.py` (Phase 1). Baseline test run waits until the end (test set is sacred).
+**Next up:** `src/llm_classifier.py` (Phase 1), then tune `policy.md` on dev. Baseline test run waits until the end (test set is sacred).
 
 **Phase 1: Claude classifier**
-- [ ] `policy.md`
+- [x] `policy.md` (v1, untuned)
 - [ ] `llm_classifier.py` (structured output, caching, cost/latency logging)
 - [ ] Tune the prompt on dev → freeze → one run on test
 - [ ] Threshold sweep
