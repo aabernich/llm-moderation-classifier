@@ -25,3 +25,6 @@ models/
 Thumbs.db
 .vscode/
 .idea/
+
+# Prediction CSVs contain dataset comment text (licensed); results.md is committed instead
+results/predictions_*.csv
