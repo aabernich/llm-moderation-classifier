@@ -1,0 +1,12 @@
+# Phases 0-2 (local)
+anthropic
+python-dotenv
+pydantic
+pandas
+numpy
+scikit-learn
+
+# Phase 3 (DistilBERT) runs on Colab, which installs these itself:
+# torch
+# transformers
+# datasets

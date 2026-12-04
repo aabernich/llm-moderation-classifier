@@ -1,0 +1,27 @@
+# Secrets
+.env
+
+# Data (licensed; link to the source instead of re-hosting)
+data/raw/
+data/splits/
+
+# LLM response cache
+cache/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Model checkpoints
+models/
+*.pt
+*.bin
+*.safetensors
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
