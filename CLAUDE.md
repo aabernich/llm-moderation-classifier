@@ -105,7 +105,7 @@ Update the checkboxes as work completes.
 - [x] Download Jigsaw to `data/raw/jigsaw_train.csv` and produce the real splits (159,571 rows → train 158,371 / dev 200 / test 1,000, ~10% toxic)
 - [x] API credentials working (`python src/check_api.py` → "API OK", key in `.env`)
 
-**Next up:** `src/baseline.py` (TF-IDF + LogReg) and `src/eval.py`, then `policy.md`.
+**Next up:** `policy.md`, then `src/llm_classifier.py` (Phase 1). Baseline test run waits until the end (test set is sacred).
 
 **Phase 1: Claude classifier**
 - [ ] `policy.md`
@@ -114,8 +114,8 @@ Update the checkboxes as work completes.
 - [ ] Threshold sweep
 
 **Phase 2: Baseline + eval + README**
-- [ ] `baseline.py`
-- [ ] `eval.py`
+- [x] `baseline.py` (dev: toxic F1 0.844)
+- [x] `eval.py`
 - [ ] `failures.md` (10–20 errors grouped by cause)
 - [ ] README with real results table, architecture, run instructions, limitations
 - [ ] Push public to GitHub
