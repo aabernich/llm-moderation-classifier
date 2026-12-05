@@ -46,10 +46,14 @@ def score(df: pd.DataFrame, threshold: float | None = None) -> dict:
     y_true = decided["true_label"].astype(int)
     y_pred = decided["pred_label"].astype(int)
 
-    p, r, f, support = precision_recall_fscore_support(
-        y_true, y_pred, labels=[0, 1], zero_division=0
-    )
-    tn, fp, fn, tp = confusion_matrix(y_true, y_pred, labels=[0, 1]).ravel()
+    if decided.empty:  # e.g. a threshold so high that everything goes to review
+        p = r = f = np.full(2, np.nan)
+        tn = fp = fn = tp = 0
+    else:
+        p, r, f, _ = precision_recall_fscore_support(
+            y_true, y_pred, labels=[0, 1], zero_division=0
+        )
+        tn, fp, fn, tp = confusion_matrix(y_true, y_pred, labels=[0, 1]).ravel()
     return {
         "n": len(df),
         "auto_pct": 100 * auto.mean(),
@@ -57,8 +61,8 @@ def score(df: pd.DataFrame, threshold: float | None = None) -> dict:
         "precision_not": p[0], "recall_not": r[0], "f1_not": f[0],
         "macro_f1": f.mean(),
         "tp": tp, "fp": fp, "fn": fn, "tn": tn,
-        "p50_ms": float(np.percentile(df["latency_ms"], 50)),
-        "p95_ms": float(np.percentile(df["latency_ms"], 95)),
+        "p50_ms": float(np.nanpercentile(df["latency_ms"], 50)),
+        "p95_ms": float(np.nanpercentile(df["latency_ms"], 95)),
         "cost_per_1k": 1000 * df["cost_usd"].sum() / len(df),
     }
 

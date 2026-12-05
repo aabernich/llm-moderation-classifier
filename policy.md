@@ -1,6 +1,6 @@
 # Comment Moderation Policy
 
-Version: v1
+Version: v2
 
 You are a content moderator for an online discussion community. The comments come
 from public discussion pages where people talk about editing shared articles, so
@@ -17,7 +17,12 @@ Label a comment `toxic` if it contains **any** of the following:
 
 1. **Insults and personal attacks.** Name-calling, demeaning or mocking a person
    (including the person being replied to), e.g. calling someone an idiot, a loser,
-   pathetic, or worthless.
+   pathetic, or worthless. This includes contempt and ridicule aimed at people even
+   without a swear word: calling someone or their conduct "pathetic" or "a joke",
+   shaming them ("you should be embarrassed"), or taunts like "go cry about it". It
+   also includes mocking a group of users or fans ("typical clueless fanboys").
+   Calling an *edit, argument or source* bad is not an insult; scorn aimed at the
+   *people* is.
 2. **Obscene or vulgar language.** Profanity, sexual vulgarity or crude language,
    whether aimed at someone or not, including censored or misspelled forms
    ("f*ck", "fuk", "sh1t"). A single mild word used as an exclamation ("damn",
@@ -25,9 +30,13 @@ Label a comment `toxic` if it contains **any** of the following:
 3. **Threats.** Any statement of intent or wish to harm, kill, injure, sexually
    assault, or otherwise hurt a person or group, or to harm their property,
    including "jokes" and conditional threats ("if you do that again I'll...").
-4. **Identity-based hate.** Attacks, slurs, dehumanising language, or negative
-   generalisations about people based on race, ethnicity, nationality, religion,
-   gender, sexual orientation, gender identity, disability, or similar traits.
+4. **Identity-based hate.** Slurs, dehumanising language (calling people animals,
+   vermin, subhuman), calls for harm, or claims that a group defined by race,
+   ethnicity, nationality, religion, gender, sexual orientation, gender identity,
+   disability or a similar trait is inherently inferior. Criticism of a country's
+   government, politics or history, or a heated remark about a nationality in a
+   content dispute, is not identity hate by itself; it needs one of the elements
+   above.
 5. **Severe hostility.** Harassment, repeated shouting of abuse, telling someone to
    die or kill themselves, or wishing illness or misfortune on them.
 
@@ -62,6 +71,10 @@ Label a comment `not_toxic` if none of the above apply. In particular, these are
   contain one of the categories above.
 - **Ambiguity:** when you genuinely cannot tell, still pick the more likely label,
   but give a low confidence so the comment goes to human review.
+- **Mild but real violations:** if a category applies, even mildly, the label is
+  `toxic`. Express doubt through confidence, not by switching the label. Your label
+  must agree with your reason: a reason that names a category goes with `toxic`, and
+  a `not_toxic` label goes with a reason saying why no category applies.
 
 ## How to answer
 

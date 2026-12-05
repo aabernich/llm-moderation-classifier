@@ -84,7 +84,7 @@ python src/eval.py results/predictions_*_dev.csv
 - **Model:** `claude-haiku-5-5` (cheap: $0.10 / $0.50 per 1M input / output tokens as of 2026-11). Use the exact ID, with no date suffix. Re-check pricing before quoting cost in the README.
 - **Auth:** `ant auth login` (the zero-arg `Anthropic()` client picks it up), or `ANTHROPIC_API_KEY` in `.env`, loaded with `python-dotenv`.
 - **Structured output:** use structured outputs (`client.messages.parse()` with a Pydantic model, or `output_config={"format": ...}`), with fields `label` (`"toxic"`/`"not_toxic"`), `confidence` (float 0–1), `reason` (short string). Don't use assistant prefill (rejected on current models) or the deprecated `output_format` param.
-- **Settings:** `max_tokens` ≈ 256 (classification). Set `output_config={"effort": "low"}` explicitly (Haiku 5.5 defaults to `medium`); measure whether `medium` improves dev F1 enough to justify the cost. Don't send `temperature`/`top_p`/`budget_tokens` (rejected).
+- **Settings:** `max_tokens` 1024 (256 truncated answers: thinking counts toward it). Set `output_config={"effort": "low"}` explicitly (Haiku 5.5 defaults to `medium`); measure whether `medium` improves dev F1 enough to justify the cost. Don't send `temperature`/`top_p`/`budget_tokens` (rejected).
 - **Prompt caching:** put `policy.md` in the `system` prompt with `cache_control`. Verify with `response.usage.cache_read_input_tokens` (a short policy may be under the minimum cacheable size; that's fine, just note it).
 - **Retries:** the SDK already retries 429/5xx (`max_retries`, default 2). Raise it via `Anthropic(max_retries=5)`; don't write a custom retry loop. Catch specific errors (`anthropic.RateLimitError`, `anthropic.APIStatusError`, `anthropic.APIConnectionError`).
 - **Per call, record:** wall-clock `latency_ms`, `usage.input_tokens`, `usage.output_tokens`, cache tokens, and computed `cost_usd`. Check `stop_reason` (`refusal`, `max_tokens`) before parsing; count refusals and treat them as "send to human review".
@@ -105,12 +105,12 @@ Update the checkboxes as work completes.
 - [x] Download Jigsaw to `data/raw/jigsaw_train.csv` and produce the real splits (159,571 rows → train 158,371 / dev 200 / test 1,000, ~10% toxic)
 - [x] API credentials working (`python src/check_api.py` → "API OK", key in `.env`)
 
-**Next up:** `src/llm_classifier.py` (Phase 1), then tune `policy.md` on dev. Baseline test run waits until the end (test set is sacred).
+**Next up:** commit → `failures.md` (from dev errors) → pick review threshold on dev → one test run each (baseline, LLM v2 low) → README → push public + apply. Dev: v1 0.783, v2 0.833, v2 medium 0.769, baseline 0.844.
 
 **Phase 1: Claude classifier**
-- [x] `policy.md` (v1, untuned)
-- [ ] `llm_classifier.py` (structured output, caching, cost/latency logging)
-- [ ] Tune the prompt on dev → freeze → one run on test
+- [x] `policy.md` (v1 untuned; v2 tuned on dev: insults incl. contempt/mockery, narrower identity-hate, label must match reason)
+- [x] `llm_classifier.py` (structured output, caching, cost/latency logging). Policy v1, effort low, dev: toxic F1 0.783, $0.073 / 1k, 0 refusals
+- [ ] Tune the prompt on dev → freeze → one run on test. **Frozen: policy v2, effort low** (dev F1 0.833; medium was worse: 0.769, +17% cost)
 - [ ] Threshold sweep
 
 **Phase 2: Baseline + eval + README**
