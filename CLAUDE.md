@@ -105,19 +105,19 @@ Update the checkboxes as work completes.
 - [x] Download Jigsaw to `data/raw/jigsaw_train.csv` and produce the real splits (159,571 rows → train 158,371 / dev 200 / test 1,000, ~10% toxic)
 - [x] API credentials working (`python src/check_api.py` → "API OK", key in `.env`)
 
-**Next up:** commit → `failures.md` (from dev errors) → pick review threshold on dev → one test run each (baseline, LLM v2 low) → README → push public + apply. Dev: v1 0.783, v2 0.833, v2 medium 0.769, baseline 0.844.
+**Next up:** push public to GitHub. Test (final, run once): baseline F1 0.751 (0.923 @0.9), Claude v2 0.701 (0.847 @0.9). Then Phase 3 (DistilBERT).
 
 **Phase 1: Claude classifier**
 - [x] `policy.md` (v1 untuned; v2 tuned on dev: insults incl. contempt/mockery, narrower identity-hate, label must match reason)
 - [x] `llm_classifier.py` (structured output, caching, cost/latency logging). Policy v1, effort low, dev: toxic F1 0.783, $0.073 / 1k, 0 refusals
-- [ ] Tune the prompt on dev → freeze → one run on test. **Frozen: policy v2, effort low** (dev F1 0.833; medium was worse: 0.769, +17% cost)
-- [ ] Threshold sweep
+- [x] Tune the prompt on dev → freeze → one run on test. Frozen: policy v2, effort low (dev F1 0.833; medium 0.769). **Test: F1 0.701, 0.847 at review threshold 0.9, $0.080 / 1k**
+- [x] Threshold sweep. **Review threshold frozen at 0.9** (chosen on dev: 85% auto-decided, toxic F1 0.919, recall 1.0)
 
 **Phase 2: Baseline + eval + README**
 - [x] `baseline.py` (dev: toxic F1 0.844)
 - [x] `eval.py`
-- [ ] `failures.md` (10–20 errors grouped by cause)
-- [ ] README with real results table, architecture, run instructions, limitations
+- [x] `failures.md` (dev: 18 comments in 6 groups; test: hand-sorted FPs, FNs, confidence)
+- [x] README with real results table, architecture, run instructions, limitations
 - [ ] Push public to GitHub
 
 **Phase 3: DistilBERT**
