@@ -32,7 +32,7 @@ Labels are integers: `1` = toxic, `0` = not toxic. `confidence` is the probabili
 
 ## Data
 
-- **Dataset:** Jigsaw Toxic Comment Classification (Kaggle). Collapse the six labels to `toxic = any label is 1`. (SMS Spam Collection is the fallback if Jigsaw is a hassle.)
+- **Dataset:** Jigsaw Toxic Comment Classification (Kaggle). Collapse the six labels to `toxic = any label is 1`.
 - **Splits** (`data/make_splits.py`, fixed seed `42`, stratified):
   - `test`: 1,000 examples
   - `dev`: 200 examples
