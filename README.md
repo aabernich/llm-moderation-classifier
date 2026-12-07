@@ -135,6 +135,13 @@ python src/eval.py results/predictions_*_dev.csv --sweep 0.6 0.7 0.8 0.9
   near-duplicates can sit in both train and test. That may flatter the baseline. Not
   measured.
 
+## How this was built
+
+<!-- TODO (write this in your own words, then delete this comment): one or two
+sentences on how you worked. For example: you used Claude Code as a coding
+assistant; you chose the design, the dev/test protocol, the policy changes and the
+review threshold; you hand-sorted the 61 test false alarms yourself. -->
+
 ## Data and licence
 
 Comments are from the [Jigsaw Toxic Comment Classification Challenge](https://www.kaggle.com/c/jigsaw-toxic-comment-classification-challenge)
